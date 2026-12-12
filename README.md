@@ -2,7 +2,7 @@
 
 Repertório de músicas e hinos da IPB Medianeira, com letras e cifras, em uma página única pensada para usar no celular durante o culto.
 
-São **342 músicas**. A maioria foi transcrita de notas do Evernote; 33 hinos do Novo Cântico que eram cantados nos cultos (segundo o grupo do WhatsApp) e não estavam aqui foram adicionados a partir do PDF do hinário cifrado. Outros 27 hinos que tinham só a 1ª estrofe (e o coro) foram completados com as estrofes do hinário, usando as cifras da 1ª estrofe do site. Os hinos seguem o padrão `Hino NNN - Nome`.
+São **333 músicas**. A maioria foi transcrita de notas do Evernote; 33 hinos do Novo Cântico que eram cantados nos cultos (segundo o grupo do WhatsApp) e não estavam aqui foram adicionados a partir do PDF do hinário cifrado. Outros 27 hinos que tinham só a 1ª estrofe (e o coro) foram completados com as estrofes do hinário, usando as cifras da 1ª estrofe do site. Os hinos seguem o padrão `Hino NNN - Nome`.
 
 O uso pensado é: no **ensaio**, escolher as músicas, ajustar o tom e anotar combinados; no **culto**, abrir a lista no celular e passar de uma música para a outra.
 
@@ -232,7 +232,7 @@ As mesmas regras valem para links de repertório antigos.
 
 Versões repetidas removidas em 30/10/2026 (ficou a mais completa de cada uma): Hino 042 (G), Hino 092 (A), Hino 221 (G), Hino 334 (E), Jesus é o Rei da Glória - G (capo 2 casa), Não temas, Eu sou contigo (A) e Tu És Santo (E).
 
-Removidas em 09/11/2026, sem conversão (não eram mais tocadas): Abra os olhos do meu coração (E) e a cópia repetida da versão (D), e Grande é o Senhor (G). As que ficaram foram renomeadas para "Abra os olhos do meu coração" e "Grande é Senhor" (com `REN`). Em 10/11/2026, do mesmo jeito: sai "Acredito - Leo Gonçalves (E)" e a versão (D) passa a se chamar "Acredito - Léo Gonçalves"; sai "Ele vem pra te salvar (C)" e a versão (D) passa a se chamar "Ele vem pra te salvar"; saem "Hino 003 - A Igreja em Adoração (A 4/4)" e "Hino 003 - Igreja em adoração (G)" e a versão (A) passa a se chamar "Hino 003 - Igreja em adoração"; sai "Hino 010 - A criação e seu Criador (C 3/4)"; as duas que ficam têm cifras para compassos diferentes e passam a se chamar "Hino 010 - A criação e seu Criador (4/4)" (era C 4/4) e "(3/4)" (era D; passou a ser escrita em C, como a 4/4).
+Removidas em 09/11/2026, sem conversão (não eram mais tocadas): Abra os olhos do meu coração (E) e a cópia repetida da versão (D), e Grande é o Senhor (G). As que ficaram foram renomeadas para "Abra os olhos do meu coração" e "Grande é Senhor" (com `REN`). Em 10/11/2026, do mesmo jeito: sai "Acredito - Leo Gonçalves (E)" e a versão (D) passa a se chamar "Acredito - Léo Gonçalves"; sai "Ele vem pra te salvar (C)" e a versão (D) passa a se chamar "Ele vem pra te salvar"; saem "Hino 003 - A Igreja em Adoração (A 4/4)" e "Hino 003 - Igreja em adoração (G)" e a versão (A) passa a se chamar "Hino 003 - Igreja em adoração"; sai "Hino 010 - A criação e seu Criador (C 3/4)"; as duas que ficam têm cifras para compassos diferentes e passam a se chamar "Hino 010 - A criação e seu Criador (4/4)" (era C 4/4) e "(3/4)" (era D; passou a ser escrita em C, como a 4/4). Em 12/12/2026: sai "Hino 110 - A vida com Cristo (G)" (com `MRG` e −2, para quem a tinha salva continuar vendo as cifras em G) e a versão (A), completada com as 3 estrofes do hinário, passa a se chamar "Hino 110 - A vida com Jesus".
 
 ---
 
