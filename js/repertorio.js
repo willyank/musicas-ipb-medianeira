@@ -71,12 +71,10 @@
     for (i = 0; i < 4; i++) { c += B62[x % 62]; x = Math.floor(x / 62); }
     return c;
   }
-  // code -> name; old names (renamed or merged, REN/MRG at the top) too, so old short links keep working
+  // code -> name
   var byCode = {}, clash = {};
   function addCode(k) { var c = code(k); if (byCode[c] && byCode[c] !== k) clash[c] = 1; else byCode[c] = k; }
   Object.keys(byKey).forEach(addCode);
-  if (typeof REN === 'object') Object.keys(REN).forEach(addCode);
-  if (typeof MRG === 'object') Object.keys(MRG).forEach(addCode);
   function toB64(u) { var b = ''; for (var i = 0; i < u.length; i++) b += String.fromCharCode(u[i]); return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function fromB64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function through(u, stream) { return new Response(new Blob([u]).stream().pipeThrough(stream)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
@@ -129,15 +127,7 @@
   // rows: [name, key change, note, edited text], as in the old #r= links
   function openShared(rows) {
     var reloadEdits = false;
-    // links made before a song was renamed or merged still work (novaChave: script at the top)
-    var all = rows.map(function (x) {
-      if (!x[0]) return x;
-      // an edited song brings its own text: its key is not moved by the rename/merge table
-      var r = window.novaChave ? novaChave(x[0]) : [x[0], 0], v = (x[1] || 0) + (x[3] ? 0 : r[1]);
-      if (v > 11) v -= 12;
-      if (v < -11) v += 12;
-      return [r[0], v, x[2] || '', x[3] || ''];
-    });
+    var all = rows.map(function (x) { return [x[0], x[1] || 0, x[2] || '', x[3] || '']; });
     var items = all.filter(function (x) { return byKey[x[0]]; }), miss = all.length - items.length;
     var memos = items.some(function (x) { return x[2]; }), edits = items.filter(function (x) { return x[3]; }).length;
     if (items.length && confirm('Abrir o repertório compartilhado com ' + items.length + ' música(s)?' +

@@ -118,16 +118,10 @@ def main():
         print('Nenhuma alteração encontrada nos arquivos.')
         return 1
     s = open(HTML, encoding='utf-8').read()
-    m = re.search(r'var REN = (\{.*?\});', s)
-    ren = json.loads(m.group(1)) if m else {}
-    m = re.search(r'var MRG = (\{.*?\});', s)
-    mrg = json.loads(m.group(1)) if m else {}
     n_secs = s.count('<section class="note"')
     feitos, faltam = [], []
     for titulo, (data, texto) in alts.items():
-        chave = ren.get(titulo, titulo)
-        chave = mrg[chave][0] if chave in mrg else chave
-        sec = re.search(r'(<section class="note" id="n\d+" data-key="%s" [^>]*>)(.*?)(</section>)' % re.escape(html.escape(chave, quote=True)), s, re.S)
+        sec = re.search(r'(<section class="note" id="n\d+" data-key="%s" [^>]*>)(.*?)(</section>)' % re.escape(html.escape(titulo, quote=True)), s, re.S)
         if not sec:
             faltam.append(titulo)
             continue
@@ -137,7 +131,7 @@ def main():
         novo = limpar(texto)
         antes = texto_atual(inner[i + len('<div class="body">'):-len('</div>')])
         print('=' * 70)
-        print('%s  (editada em %s)' % (chave, data))
+        print('%s  (editada em %s)' % (titulo, data))
         diff = list(difflib.unified_diff(antes.split('\n'), novo.split('\n'), 'oficial', 'editada', lineterm='', n=1))
         print('\n'.join(diff[2:]) if diff else '(sem diferença: já está igual)')
         if not diff:
@@ -145,7 +139,7 @@ def main():
         corpo = '<div class="body"><pre class="code">' + '\n'.join(
             '<span class="ln">%s</span>' % html.escape(l, quote=False) for l in novo.split('\n')) + '\n</pre></div>'
         s = s[:sec.start(2)] + inner[:i] + corpo + s[sec.end(2):]
-        feitos.append(chave)
+        feitos.append(titulo)
     print('=' * 70)
     if faltam:
         print('Músicas não encontradas no site (verifique o título):', ', '.join(faltam))

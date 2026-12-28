@@ -2,7 +2,7 @@
 
 Repertório de músicas e hinos da IPB Medianeira, com letras e cifras, em uma página única pensada para usar no celular durante o culto.
 
-São **334 músicas**. A maioria foi transcrita de notas do Evernote; 33 hinos do Novo Cântico que eram cantados nos cultos (segundo o grupo do WhatsApp) e não estavam aqui foram adicionados a partir do PDF do hinário cifrado. Outros 27 hinos que tinham só a 1ª estrofe (e o coro) foram completados com as estrofes do hinário, usando as cifras da 1ª estrofe do site. Os hinos seguem o padrão `Hino NNN - Nome`.
+São **333 músicas**. A maioria foi transcrita de notas do Evernote; 33 hinos do Novo Cântico que eram cantados nos cultos (segundo o grupo do WhatsApp) e não estavam aqui foram adicionados a partir do PDF do hinário cifrado. Outros 27 hinos que tinham só a 1ª estrofe (e o coro) foram completados com as estrofes do hinário, usando as cifras da 1ª estrofe do site. Os hinos seguem o padrão `Hino NNN - Nome`.
 
 O uso pensado é: no **ensaio**, escolher as músicas, ajustar o tom e anotar combinados; no **culto**, abrir a lista no celular e passar de uma música para a outra.
 
@@ -34,7 +34,6 @@ O `index.html` carrega estes arquivos no fim da página, **nesta ordem** (a orde
 | Arquivo | O que faz |
 |---|---|
 | `tema-inicial.js` | Aplica o tema escolhido antes de desenhar a página, para não piscar (carregado no início). |
-| `nomes-antigos.js` | `REN`/`MRG`: títulos renomeados e versões unificadas, para não perder o que ficou salvo (carregado no início). |
 | `edicoes-base.js` | Músicas editadas no ensaio: guarda no aparelho e mostra no lugar da versão oficial. |
 | `busca.js` | Busca em títulos, letras e cifras. |
 | `cifras.js` | Reconhece as linhas de cifra e muda o tom (transposição). |
@@ -166,14 +165,13 @@ Uma música editada passa a ser guardada como texto simples (sem negrito ou recu
   - as anotações do link substituem as da pessoa nessas músicas (músicas sem anotação no link mantêm as da pessoa);
   - a página entra no modo repertório;
   - a lista de atalhos aparece **expandida**, mesmo que a pessoa a tivesse recolhido.
-- Links antigos continuam funcionando quando uma música foi renomeada ou unificada (veja [O que fica salvo](#o-que-fica-salvo-no-aparelho)). Se alguma música do link não existir mais, ela é ignorada e o aviso diz quantas não foram encontradas.
+- Se alguma música do link não existir mais, ou tiver mudado de nome depois que o link foi feito, ela é ignorada e o aviso diz quantas não foram encontradas.
 - Formato do link (exemplo com 6 músicas, duas com o tom mudado):
   ```
   https://willyank.github.io/musicas-ipb-medianeira/#repertorio=3226.lp9g+2.lG6w.Xm0b-3.rT1T.PdMg
   ```
   Cada música vira um **código de 4 letras** calculado a partir do nome (`lp9g`), seguido da mudança de tom quando houver (`+2`, `-3`), na ordem do repertório. Assim o link fica curto no WhatsApp (umas 2 linhas). A letra e as cifras não vão no link, porque já estão no site.
   - **Anotações e músicas editadas** vão depois de um `!`, comprimidas: o link fica mais longo, mas cerca de 3 vezes menor do que seria sem comprimir.
-  - Os códigos também reconhecem os **nomes antigos** de músicas renomeadas ou unificadas (`REN`/`MRG`), então links antigos continuam abrindo.
   - Se um dia duas músicas gerarem o mesmo código, aquele repertório é enviado no formato antigo (`#r=`, com os nomes completos), que continua funcionando.
 
 ### Exportar / importar atalhos
@@ -224,15 +222,11 @@ Tudo é salvo no **armazenamento local do navegador** (`localStorage`), separado
 
 **Esses dados se perdem** se você limpar os dados de navegação ou usar janela anônima. Eles também **não passam** de um aparelho para outro, nem de um navegador para outro. Para levar o repertório, use o link de compartilhamento ou exportar/importar.
 
-Tudo é guardado pelo **título da música**. O script `js/nomes-antigos.js` converte automaticamente os atalhos, tons, tamanhos e anotações salvos com nomes antigos (e, numa música só renomeada, também a versão editada no ensaio):
-- `var REN = {...}`: títulos renomeados (`"nome antigo": "nome novo"`);
-- `var MRG = {...}`: versões repetidas que foram removidas (`"versão removida": ["versão que ficou", ajuste]`). O ajuste, em semitons, é somado ao tom salvo, para a música continuar com as mesmas cifras. Exemplo: quem tinha "Tu És Santo (E)" passa a ter "Tu És Santo (G)" com −3, que mostra as mesmas cifras em E.
-
-As mesmas regras valem para links de repertório antigos.
+Tudo é guardado pelo **título da música**. Quando uma música é renomeada ou removida, o que estava salvo com o nome antigo (atalho, tom, tamanho, anotação e versão editada) deixa de aparecer, e é preciso adicionar o atalho de novo.
 
 Versões repetidas removidas em 30/10/2026 (ficou a mais completa de cada uma): Hino 042 (G), Hino 092 (A), Hino 221 (G), Hino 334 (E), Jesus é o Rei da Glória - G (capo 2 casa), Não temas, Eu sou contigo (A) e Tu És Santo (E).
 
-Removidas em 09/11/2026, sem conversão (não eram mais tocadas): Abra os olhos do meu coração (E) e a cópia repetida da versão (D), e Grande é o Senhor (G). As que ficaram foram renomeadas para "Abra os olhos do meu coração" e "Grande é Senhor" (com `REN`). Em 10/11/2026, do mesmo jeito: sai "Acredito - Leo Gonçalves (E)" e a versão (D) passa a se chamar "Acredito - Léo Gonçalves"; sai "Ele vem pra te salvar (C)" e a versão (D) passa a se chamar "Ele vem pra te salvar"; saem "Hino 003 - A Igreja em Adoração (A 4/4)" e "Hino 003 - Igreja em adoração (G)" e a versão (A) passa a se chamar "Hino 003 - Igreja em adoração"; sai "Hino 010 - A criação e seu Criador (C 3/4)"; as duas que ficam têm cifras para compassos diferentes e passam a se chamar "Hino 010 - A criação e seu Criador (4/4)" (era C 4/4) e "(3/4)" (era D; passou a ser escrita em C, como a 4/4). Em 12/12/2026: sai "Hino 110 - A vida com Cristo (G)" (com `MRG` e −2, para quem a tinha salva continuar vendo as cifras em G) e a versão (A), completada com as 3 estrofes do hinário, passa a se chamar "Hino 110 - A vida com Jesus".
+Removidas em 09/11/2026 (não eram mais tocadas): Abra os olhos do meu coração (E) e a cópia repetida da versão (D), e Grande é o Senhor (G). As que ficaram foram renomeadas para "Abra os olhos do meu coração" e "Grande é Senhor". Em 10/11/2026, do mesmo jeito: sai "Acredito - Leo Gonçalves (E)" e a versão (D) passa a se chamar "Acredito - Léo Gonçalves"; sai "Ele vem pra te salvar (C)" e a versão (D) passa a se chamar "Ele vem pra te salvar"; saem "Hino 003 - A Igreja em Adoração (A 4/4)" e "Hino 003 - Igreja em adoração (G)" e a versão (A) passa a se chamar "Hino 003 - Igreja em adoração"; sai "Hino 010 - A criação e seu Criador (C 3/4)"; as duas que ficam têm cifras para compassos diferentes e passam a se chamar "Hino 010 - A criação e seu Criador (4/4)" (era C 4/4) e "(3/4)" (era D; passou a ser escrita em C, como a 4/4). Em 12/12/2026: sai "Hino 110 - A vida com Cristo (G)" e a versão (A), completada com as 3 estrofes do hinário, passa a se chamar "Hino 110 - A vida com Jesus". Em 28/12/2026: sai "Hino 079 - Glória ao Salvador (E)" e a versão (G), só com as cifras do hinário, passa a se chamar "Hino 079 - Glória ao Salvador".
 
 ---
 
@@ -303,5 +297,4 @@ Cada música também tem um link na lista lateral, dentro de `<nav id="nav">`:
 
 **Ao adicionar, remover ou renomear uma música:**
 - mantenha o `<section>` e o link `<a>` da lista **na mesma ordem** (alfabética, ignorando acentos) e com o **mesmo `id`**;
-- ao renomear, acrescente `"nome antigo": "nome novo"` em `var REN = {...}` (em `js/nomes-antigos.js`), para não perder atalhos, tons, tamanhos e anotações salvos;
-- ao remover uma versão repetida que ainda é usada, acrescente `"versão removida": ["versão que fica", ajuste]` em `var MRG = {...}` (no mesmo arquivo). Se ninguém usa mais, não precisa.
+- `data-key`, `data-title` e `<h2>` mudam juntos. Ao renomear ou remover, os atalhos, tons, tamanhos e anotações salvos com o nome antigo se perdem.

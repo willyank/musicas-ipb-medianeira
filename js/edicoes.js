@@ -101,8 +101,7 @@
   window.EDICOES.importar = function (list) {
     var ok = 0;
     (list || []).forEach(function (x) {
-      var k = window.novaChave ? novaChave(x.titulo)[0] : x.titulo;
-      if (byKey[k] && x.texto) { E.set(k, x.texto); ok++; }
+      if (byKey[x.titulo] && x.texto) { E.set(x.titulo, x.texto); ok++; }
     });
     alert(ok + ' música(s) editada(s) importada(s).');
     if (ok) location.reload();
