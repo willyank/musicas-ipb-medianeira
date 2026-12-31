@@ -2,7 +2,7 @@
 
 Repertório de músicas e hinos da IPB Medianeira, com letras e cifras, em uma página única pensada para usar no celular durante o culto.
 
-São **333 músicas**. A maioria foi transcrita de notas do Evernote; 33 hinos do Novo Cântico que eram cantados nos cultos (segundo o grupo do WhatsApp) e não estavam aqui foram adicionados a partir do PDF do hinário cifrado. Outros 27 hinos que tinham só a 1ª estrofe (e o coro) foram completados com as estrofes do hinário, usando as cifras da 1ª estrofe do site. Os hinos seguem o padrão `Hino NNN - Nome`.
+São **334 músicas**. A maioria foi transcrita de notas do Evernote; 33 hinos do Novo Cântico que eram cantados nos cultos (segundo o grupo do WhatsApp) e não estavam aqui foram adicionados a partir do PDF do hinário cifrado. Outros 27 hinos que tinham só a 1ª estrofe (e o coro) foram completados com as estrofes do hinário, usando as cifras da 1ª estrofe do site. Os hinos seguem o padrão `Hino NNN - Nome`.
 
 O uso pensado é: no **ensaio**, escolher as músicas, ajustar o tom e anotar combinados; no **culto**, abrir a lista no celular e passar de uma música para a outra.
 
