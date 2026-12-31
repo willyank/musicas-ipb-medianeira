@@ -2,8 +2,8 @@
 var SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 var FLAT = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
 var PCS = {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11};
-var CH = /^([\[(,]*)([A-G][#b]?)((?:m|M|maj|min|dim|aug|sus|add|[0-9]|[°º+\-]|\([^)]*\))*)(?:\/([A-G][#b]?))?([\])>]*[*.,]*)$/;
-var FILL = /^(?:[|:.\-–—%\/\\]+|\d*x\d*|\(\d*x\d*\)|[\[\]()]+|\[[^\]\d]{2,}\]|\(?\d+\)?|\d+[ªº]|vez)$/;
+var CH = /^([\[(,]*)([A-G][#b]?)((?:m|M|maj|min|dim|aug|sus|add|[0-9]|[°º+\-]|\([^)]*\)|\/[0-9]+)*)(?:\/([A-G][#b]?))?([\])>]*[*.,~]*)$/;
+var FILL = /^(?:[|:.\-–—%\/\\~]+|\*+|-+>|[()]*\d*[xX]\d*[()]*[.,]?|[\[\]()]+|\[[^\]\d]{2,}\]|\([A-Za-zÀ-ÿ]{3,}\)|\(?\d+\)?|\d+[ªº]|\d+\/\d+|vez|ou|cordas?)$/;
 var FLAT_MAJORS = {1: 1, 3: 1, 5: 1, 8: 1, 10: 1};
 
 function rootPc(r) {
@@ -14,7 +14,7 @@ function rootPc(r) {
 }
 
 function isChordLine(text) {
-  var m = text.match(/^(\s*(?:\[[^\]]*\]|[A-Za-zÀ-ÿ0-9 ,.\-]{2,40}):\s*)(.*)$/);
+  var m = text.match(/^(\s*(?:\[[^\]]*\]|[A-Za-zÀ-ÿªº0-9 \u00a0,.\-\/()]{2,40}):\s*)(.*)$/);
   var rest = m ? m[2] : text;
   // a comment at the end of a chord line, e.g. "D  Bm (para cima, segura mais)" or "E <segura mais tempo>"
   rest = rest.replace(/\s+[(<][^()<>]*[A-Za-zÀ-ÿ]{3}[^()<>]*[)>]?\s*$/, '');
